@@ -262,8 +262,46 @@
     .node {
       margin: auto;
       background: #e3efff;
-      justify-content: center;
-      width: 90%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid #459a7970;
+      border-radius: 12px;
+      list-style: none;
+    }
+    .node::-webkit-details-marker,
+    .node .hide,
+    details[open] > .node .show {
+      display: none;
+    }
+    details[open] > .node .hide {
+      display: inline;
+    }
+    .node small {
+      color: inherit;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    .node svg {
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      padding: 3px;
+    }
+    details[open] > .node svg {
+      transform: rotate(180deg);
+    }
+    .node:hover,
+    .node:focus-visible {
+      border-color: currentColor;
+    }
+    .node + p {
+      padding: 14px 12px;
+      margin: 0;
     }
     .warn {
       background: #fff1db;
@@ -579,7 +617,7 @@
     }
     .extra {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
       gap: 12px;
       margin: 16px 0;
     }
@@ -1090,14 +1128,23 @@
           d +
           "</p>" +
           [a, b]
-            .map(
-              (l, j) =>
-                '<details><summary class="node">' +
-                l +
-                "</summary>" +
-                (photo(j ? m : n, l) || "<p>" + d + "</p>") +
-                "</details>",
-            )
+            .map((label, j) => {
+              const image = j ? m : n;
+              const kind = image ? "photo" : "instructions";
+              const tips = {
+                "Mac · right HDMI":
+                  "With the projector on, plug the source end of the long HDMI cable into the Mac’s built-in port on the right. Connect the left adapter second.",
+                "Large camera · HDMI":
+                  "Use HDMI OUT on the back of the large camera. Run the cable under the doorway protector and behind the mixer to input 1.",
+                "Small camera · HDMI":
+                  "Trace the small camera cable to input 3. Turn on the camera and select C2. Check the preview for a clean widescreen picture.",
+                "External monitor · HDMI":
+                  "Connect the other end of the short cable to the monitor. Select the matching HDMI input and check for the ATEM previews.",
+                "Backup drive":
+                  "Connect the drive through its USB-C adapter. If DISK stays dark, check the adapter and drive with the stream lead before recording.",
+              };
+              return `<details><summary class="node"><span>${label}<small><span class="show">Show</span><span class="hide">Hide</span> ${kind}</small></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>${photo(image, label) || "<p>" + (tips[label] || d) + "</p>"}</details>`;
+            })
             .join('<div class="line"></div>') +
           "</div>" +
           btn(icon(5) + "Troubleshoot", "fix");
@@ -1157,13 +1204,13 @@
             .join("") +
           '</div><div class="extra">' +
           btn(
+            '<img alt="" src="photos/72.jpg"><span>Pack up<small>Media box and storage</small></span>',
+            "s6",
+          ) +
+          btn(
             icon(4) +
               "<span>Wiring diagram<small>Check cable connections</small></span>",
             "map",
-          ) +
-          btn(
-            '<img alt="" src="photos/72.jpg"><span>Pack up<small>Media box and storage</small></span>',
-            "s6",
           ) +
           '</div><div class="row bar"><div class="badge">' +
           icon(5) +
