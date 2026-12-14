@@ -588,6 +588,9 @@
       padding: 10px;
       line-height: 1.2;
     }
+    .extra svg {
+      margin: 0 18px;
+    }
     .extra img {
       width: 60px;
       height: 54px;
@@ -690,35 +693,24 @@
     applyTheme();
     const titles = guide.slice(0, 3).map((section) => section.title);
     const sub = [
-      "Projector, Mac, ProPresenter",
-      "ATEM, recording, YouTube",
+      "Projector, Mac, cameras",
+      "ATEM, YouTube, lights",
       "Stage box, speakers, mixer",
     ];
-    const extras = [
-      [5, 14, "Equipment, stage, power"],
-      [3, 53, "Room and pastor cameras"],
-      [4, 70, "Cans, strips, triangles"],
-      [6, 72, "Recording and media box"],
-    ];
-    function extraCards() {
-      return (
-        '<div class="extra">' +
-        extras
-          .map(([i, p, d]) =>
-            btn(
-              '<img alt="" src="photos/' +
-                p +
-                '.jpg"><span>' +
-                guide[i].title +
-                "<small>" +
-                d +
-                "</small></span>",
-              "s" + i,
-            ),
-          )
-          .join("") +
-        "</div>"
-      );
+    function related(i) {
+      if (i === 0)
+        return btn(
+          icon(1) +
+            "<span>Cameras<small>Room and pastor cameras</small></span>",
+          "s3",
+        );
+      if (i === 1)
+        return btn(
+          icon(2) +
+            "<span>Lights<small>Setup and new lighting notes</small></span>",
+          "s4",
+        );
+      return "";
     }
     const routes = [
       [
@@ -1038,24 +1030,26 @@
       updateProgress();
     }
     function checklist(i, part) {
-      const { title, groups } = guide[i];
+      const { title, groups, note } = guide[i];
       const jump = groups
-        .map((g, j) => `<option value="s${i}-${j}">${g.name}</option>`)
+        .map(
+          (g, j) =>
+            `<option value="s${i === 5 ? 6 : i}-${j}">${g.name}</option>`,
+        )
         .join("");
       const sections = groups
         .map(({ name, steps }, j) => {
           const rows = steps
             .map(({ title, text, page, photo: pic }, z) => {
               const id = "check-" + i + "-" + j + "-" + z;
-              return `<div class="step"><label class="check"><input type="checkbox" id="${id}" ${done.has(id) ? "checked" : ""} onchange="mark(this)"><strong>${title}</strong></label><p>${text}</p>${photo(pic, title)}<small>${page === "Team check" ? page : "Guide p. " + page}</small></div>`;
+              return `<div class="step"><label class="check"><input type="checkbox" id="${id}" ${done.has(id) ? "checked" : ""} onchange="mark(this)"><strong>${title}</strong></label><p class="${text.startsWith("Guide update") ? "warn" : ""}">${text}</p>${photo(pic, title)}<small>${page === "Team check" ? page : "Guide p. " + page}</small></div>`;
             })
             .join("");
-          return `<details class="chapter box" id="part${j}" ${part === j ? "open" : ""}><summary>${name}<small></small></summary>${rows}</details>`;
+          return `<details class="chapter box" id="part${j}" ${part === j || i === 5 ? "open" : ""}><summary>${name}<small></small></summary>${rows}</details>`;
         })
         .join("");
       return (
-        `<h1>${title}</h1><p id="progress"></p>${groups.length > 1 ? `<label class="picker"><select aria-label="Jump to section" class="jump" onchange="go(this.value)"><option disabled selected>Jump to section</option>${jump}</select></label>` : ""}` +
-        (i === 1 ? btn("Set up cameras", "s3") : "") +
+        `<h1>${title}</h1>${related(i)}${note ? `<div class="warn">${note}</div>` : ""}<p id="progress"></p>${groups.length > 1 ? `<label class="picker"><select aria-label="Jump to section" class="jump" onchange="go(this.value)"><option disabled selected>Jump to section</option>${jump}</select></label>` : ""}` +
         (i < 4 ? btn(icon(4) + "View wiring", "map" + [0, 2, 9, 3][i]) : "") +
         sections +
         `<button onclick="for(const el of app.querySelectorAll('input:checked')){el.checked=false;mark(el)}">Reset this checklist</button>` +
@@ -1068,9 +1062,19 @@
         i = Number(h.slice(1)) || 0,
         s = "",
         back = btn(icon(6) + "Home", "", "back");
+      if (h === "s5") h = "s2";
       const match = h.match(/^s([0-6])(?:-([0-9]))?$/);
       if (match) {
-        s = back + checklist(+match[1], Number(match[2] || 0));
+        const section = +match[1];
+        s =
+          (section === 3 || section === 4
+            ? btn(
+                icon(6) + guide[section - 3].title,
+                "s" + (section - 3),
+                "back",
+              )
+            : back) +
+          checklist(section === 6 ? 5 : section, Number(match[2] || 0));
       } else if (h.startsWith("map")) {
         i = Number(h.slice(3)) || 0;
         let [t, a, b, d, n, m] = routes[i] || routes[0];
@@ -1151,17 +1155,21 @@
               ),
             )
             .join("") +
+          '</div><div class="extra">' +
+          btn(
+            icon(4) +
+              "<span>Wiring diagram<small>Check cable connections</small></span>",
+            "map",
+          ) +
+          btn(
+            '<img alt="" src="photos/72.jpg"><span>Pack up<small>Media box and storage</small></span>',
+            "s6",
+          ) +
           '</div><div class="row bar"><div class="badge">' +
           icon(5) +
           "</div><div><b>Something isn’t working?</b><small>Find the problem one check at a time.</small></div>" +
           btn("Troubleshoot", "fix", "primary") +
-          "</div>" +
-          extraCards() +
-          btn(
-            icon(4) +
-              "<div>Wiring diagram<small>Check where each cable goes</small></div>",
-            "map",
-          );
+          "</div>";
       app.className = h ? "narrow" : "";
       if (k === "q" && flow[i]) {
         const target = {

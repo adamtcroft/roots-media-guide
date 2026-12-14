@@ -6,7 +6,7 @@ const guide = [
         name: "Projector placement",
         steps: [
           {
-            page: "50",
+            page: "14, 50",
             title: "Position the projector table",
             text: "Place it behind the large screen, straight back about five big steps on the basketball sideline. Wait for the screen and curtains to be in place before aligning the picture.",
             photo: "photos/50",
@@ -134,6 +134,11 @@ const guide = [
         name: "Recording and YouTube",
         steps: [
           {
+            page: "6, 54",
+            title: "Check the room with the team",
+            text: "Confirm the stage and screen are ready, walkways are clear and the camera cable crosses the doorway under its protector.",
+          },
+          {
             page: "24",
             title: "Prepare the backup drive",
             text: "Get the small drive case from the worship leader’s laptop bag. Connect the drive via its USB to USB-C adapter to ATEM USB OUT. Check for a green DISK light. If it stays dark, check the adapter with the lead.",
@@ -185,6 +190,22 @@ const guide = [
         name: "Stage box and speakers",
         steps: [
           {
+            page: "4–5",
+            title: "Bring the sound equipment into the gym",
+            text: "Wheel the cart with the subs and stage box from the back corner of the storage room through the recital room. Get the sound box from the recital room nook.",
+          },
+          {
+            page: "10",
+            title: "Collect speakers and poles",
+            text: "Find the main speakers in the box on the recital room stage. Get the numbered poles from the main media cart.",
+          },
+          {
+            page: "6–9",
+            title: "Check the stage location",
+            text: "The setup team places the stage. Check the position against the photo before running cables. Leave space for the centered snake behind it and equal speaker spacing on both sides.",
+            photo: "photos/7",
+          },
+          {
             page: "4, 8–10",
             title: "Position the stage box (snake)",
             text: "Center the snake behind the stage with its back toward the stage. Plug its power into the wall beneath the bench. The yellow can light cord also uses this wall.",
@@ -235,6 +256,22 @@ const guide = [
       {
         name: "Mixer and microphones",
         steps: [
+          {
+            page: "14",
+            title: "Set out the mixer table",
+            text: "Place one table at the back of the gym for the board and Mac. Leave room to reach the rear connections.",
+          },
+          {
+            page: "17",
+            title: "Connect the Furman",
+            text: "Use its extension cord to reach the outlet on the side of the column. Check power for the router, mixer, Mac, ATEM, monitor and 5G modem. Check the camera and lamp extensions with the setup team.",
+            photo: "photos/17",
+          },
+          {
+            page: "15, 24",
+            title: "Collect small items",
+            text: "Ask the worship leader for the rechargeable battery bag, pastor mic with both pouches, announcement mic, Roots Mac and backup drive in its small case.",
+          },
           {
             page: "17–19",
             title: "Power and connect the board",
@@ -383,6 +420,11 @@ const guide = [
         name: "Room camera · input 1",
         steps: [
           {
+            page: "14",
+            title: "Place two tables by the main entrance",
+            text: "Set them side by side, parallel to the wall. Leave enough room to reach the backs of the cameras.",
+          },
+          {
             page: "14, 53",
             title: "Position the large tripod",
             text: "Use the two camera tables by the main entry, parallel to the wall. Check that both tables are stable. Place the tripod toward the back right, fully extend the legs and keep each foot well inside the edges.",
@@ -413,14 +455,12 @@ const guide = [
           {
             page: "56",
             title: "Frame the stage",
-            text: "Center the shot between the outer triangles. Align the top of the picture with the top of the projector screen. Include only about the first row of chairs at the bottom. Check the team’s filming restrictions.",
-            photo: "photos/6",
+            text: "Center the shot on the stage. Align the top of the picture with the top of the projector screen. Include only about the first row of chairs at the bottom. Check the team’s filming restrictions.",
           },
           {
             page: "57",
             title: "Level the top edge",
             text: "If the stage appears tilted, have someone steady the tripod and shorten the front left leg about one inch. Check the top edge again and lock the leg.",
-            photo: "photos/57",
           },
           {
             page: "58",
@@ -479,13 +519,12 @@ const guide = [
           {
             page: "4, 69",
             title: "Collect lights and switches",
-            text: "Get the heavy blue light box with help. Find the triangles and can lights on the recital room stage. Collect the two switches from the front desk.",
+            text: "Get help taking the heavy blue light box down from the side shelf in the back room. Use the empty speaker dolly. Look for the can lights on the recital room stage and collect the switches at the front desk.",
           },
           {
             page: "66",
             title: "Place the two can lights",
             text: "Place each about five paces behind its speaker. Use the one labeled left by the seats. Move them outward until the speakers cast no shadows. Raise to the guide’s top mark of 49 and aim at center stage, clear of the back wall.",
-            photo: "photos/66",
           },
           {
             page: "10, 66",
@@ -501,7 +540,7 @@ const guide = [
         ],
       },
       {
-        name: "Strips and triangles",
+        name: "Strip lights",
         steps: [
           {
             page: "68",
@@ -509,86 +548,10 @@ const guide = [
             text: "Set strips in front of the speakers and aim upward at the musicians’ upper bodies. Use the third socket at the subwoofer power connection, or an extension to another outlet. Match the pictured repeating RGB pattern with the buttons.",
             photo: "photos/rgb",
           },
-          {
-            page: "70–71",
-            title: "Arrange both sides",
-            text: "Place each canvas triangle 12 to 15 inches out from the stage with its line vertical. Put the larger rope triangle on the left and the smaller one on the right.",
-            photo: "photos/70",
-          },
-          {
-            page: "70",
-            title: "Connect the left side",
-            text: "Run the long black triple extension to the wall behind stage left beside the can light. Plug in each LED fixture. The guide shows a spare third outlet for the other set. Check with the lead before extending power.",
-          },
-          {
-            page: "71",
-            title: "Connect the right side",
-            text: "Use the yellow triple extension to the side wall near the stage box. Connect the right fixtures. Confirm all four light positions match the stage layout.",
-            photo: "photos/6",
-          },
-          {
-            page: "71",
-            title: "Save the series colors",
-            text: "Ask which colors match the current sermon series. Match front and back on each side. In RGBo, press Enter after each number so the lights remember the settings next time.",
-            photo: "photos/71",
-          },
         ],
       },
     ],
-  },
-  {
-    title: "Room and media table",
-    groups: [
-      {
-        name: "Collect equipment",
-        steps: [
-          {
-            page: "4–5",
-            title: "Bring the carts into the gym",
-            text: "Use the back room through the men’s restroom when clear. Wheel the subs and snake cart from the back corner through the recital room. Get help with the heavy blue light box on the side shelf. Use the speaker dolly after unloading it. Retrieve the sound box from the recital room nook.",
-          },
-          {
-            page: "10, 69",
-            title: "Collect speakers and lighting",
-            text: "Get the speakers from the box on the recital or kids’ room stage. Find matching numbered poles in the main media cart. Bring the triangles and can lights from the stage.",
-          },
-          {
-            page: "15, 24",
-            title: "Collect small items",
-            text: "Ask the worship leader for the rechargeable battery bag, pastor mic with both pouches, announcement mic, Roots Mac and backup drive in its small case.",
-          },
-        ],
-      },
-      {
-        name: "Stage and tables",
-        steps: [
-          {
-            page: "6–9",
-            title: "Check the stage location",
-            text: "The setup team places the stage. Check the position against the photo before running cables. Leave space for the centered snake behind it and equal speaker spacing on both sides.",
-            photo: "photos/7",
-          },
-          {
-            page: "14",
-            title: "Place four tables",
-            text: "Set two side by side near the main door for the room camera, parallel to the wall for rear access. Set a third at the back for the board and Mac. The fourth goes behind the screen for the projector.",
-            photo: "photos/14",
-          },
-          {
-            page: "17",
-            title: "Connect the Furman",
-            text: "Use its extension cord to reach the outlet on the side of the column. Check power for the router, mixer, Mac, ATEM, monitor and 5G modem. Check the camera and lamp extensions with the setup team.",
-            photo: "photos/17",
-          },
-          {
-            page: "6",
-            title: "Check the room together",
-            text: "Compare the stage, screen, lights and speakers with the reference. Confirm walkways are clear and the camera cable crossing has its protector. Hand off to the individual setup teams.",
-            photo: "photos/6",
-          },
-        ],
-      },
-    ],
+    note: "Guide update needed. Add setup instructions and current photos for the new lights, including placement, power connections and controls. Ask the media lead which fixtures are in use today. Follow the steps below only for matching equipment.",
   },
   {
     title: "Pack up",
@@ -607,10 +570,75 @@ const guide = [
             text: "Keep the pastor camera plate attached and lined up to fit its bag. Account for both light switches, batteries, mic pouches and adapters.",
           },
           {
-            page: "11, 72",
-            title: "Pack the media box",
-            text: "Separate speaker cables into the red-lidded box. Use the photo taped inside the back of the TETRIS box as your packing reference. Match the large items first and adjust the smaller pieces to fit.",
+            page: "11",
+            title: "Separate the speaker cables",
+            text: "Coil the long red XLR cables and paired power cords. Keep them in the red-lidded box, separate from the band cables.",
+          },
+        ],
+      },
+      {
+        name: "Pack the media box",
+        steps: [
+          {
+            page: "72",
+            title: "Check the layout before loading",
+            text: "Face the open doors. The photo shows the finished layout. Compare it with the picture taped inside the box. Use the following order as a starting point and adjust for the gear on hand.",
             photo: "photos/72",
+          },
+          {
+            page: "72",
+            title: "Fit the large case at the back right",
+            text: "Stand the silver-edged black case upright on the right, with its handle facing out. Leave space in front for the monitor and bins.",
+          },
+          {
+            page: "72",
+            title: "Build the left stack",
+            text: "Put the low black case on the floor to the left of the large case. Set the smaller black case above it with its handle out. Place the packed BenQ box on top. Stand the long padded bag along the far left wall.",
+          },
+          {
+            page: "72",
+            title: "Stack the red-lidded bins",
+            text: "Place the two bins one above the other at the lower right. Match the monitor position in the photo with its back facing you. Keep pressure off the screen.",
+          },
+          {
+            page: "72",
+            title: "Stow the stands, bags and cables",
+            text: "Lay the long folded pieces horizontally above the cases. Fit the long zippered bag across the top with coiled cables behind it. Nest the folded frame and small stand at the front.",
+          },
+          {
+            page: "Team check",
+            title: "Close without forcing the doors",
+            text: "Check that the gear is stable and no straps, plugs or cables stick out. If the doors catch, compare the load with the photo and reposition the item in the way.",
+          },
+        ],
+      },
+      {
+        name: "Where equipment goes",
+        steps: [
+          {
+            page: "10",
+            title: "Main speakers · recital room",
+            text: "Return the main speakers to their box on the stage in the recital room, also called the kids’ room. Return the matching numbered poles to the main media cart.",
+          },
+          {
+            page: "4",
+            title: "Subs and stage box · back storage room",
+            text: "Keep the subs and stage box together on their cart. Return it to the back corner of the storage room reached through the men’s restroom when clear.",
+          },
+          {
+            page: "5",
+            title: "Sound box · recital room nook",
+            text: "The guide identifies the nook in the recital room as the pickup spot for the sound box. Check the label with the lead before moving the packed media box.",
+          },
+          {
+            page: "Team check",
+            title: "Media box · confirm with the lead",
+            text: "Guide update needed. Confirm whether the packed media box is the sound box on page 5. Add the room name and a photo of the exact parking spot.",
+          },
+          {
+            page: "7",
+            title: "Stage · ask the setup team",
+            text: "Guide update needed. Page 7 shows stage placement in the gym only. Ask the setup team where to return the platforms and add the storage room and a photo to the guide.",
           },
         ],
       },

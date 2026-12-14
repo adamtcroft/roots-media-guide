@@ -19,7 +19,7 @@ Open `guide.js` for checklists or `index.html` for wiring and troubleshooting on
 | `issues` | Symptoms shown in the troubleshooting menu |
 | `flow` | Questions, answers and next steps |
 
-Checklists cover the six sections and packing page in version 4.0 of the 72-page media guide. “Team check” marks extra operational checks. To attach a photo, use the relative path without the .jpg extension.
+Checklists use the 72-page media guide, version 4.0, with updates from the team. The lighting on pages 70 and 71 is retired. Please add current fixture photos and confirm storage locations with the lead. “Team check” marks extra operational checks. To attach a photo, use the relative path without the .jpg extension.
 
 Keep the order of entries unless you also update their numeric references. In each flow entry, the third and fourth values point to the Yes and No steps. A pair of null values ends the branch.
 
