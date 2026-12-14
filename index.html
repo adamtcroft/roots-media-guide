@@ -4,6 +4,30 @@
     name="viewport"
     content="width=device-width, initial-scale=1"
   /><title>Roots Community Church Media Setup Guide</title>
+  <script>
+    const systemDark = matchMedia("(prefers-color-scheme: dark)");
+    let theme;
+    try {
+      theme = localStorage.getItem("roots-theme");
+    } catch {}
+    function applyTheme() {
+      const dark = theme ? theme === "dark" : systemDark.matches;
+      document.documentElement.classList.toggle("dark", dark);
+      const toggle = document.getElementById("theme");
+      if (!toggle) return;
+      toggle.title = toggle.ariaLabel = dark
+        ? "Switch to light mode"
+        : "Switch to dark mode";
+      toggle.innerHTML =
+        '<svg aria-hidden="true" viewBox="0 0 24 24">' +
+        (dark
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>'
+          : '<path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/>') +
+        "</svg>";
+    }
+    applyTheme();
+    systemDark.addEventListener("change", applyTheme);
+  </script>
   <style>
     * {
       box-sizing: border-box;
@@ -441,6 +465,61 @@
         font-size: 13px;
       }
     }
+    #theme {
+      justify-content: center;
+      min-width: 44px;
+    }
+    @media (max-width: 370px) {
+      nav button:nth-child(2) {
+        font-size: 0;
+        gap: 0;
+      }
+    }
+    .dark {
+      color-scheme: dark;
+    }
+    .dark body {
+      background: #101514;
+      color: #f2f6f4;
+    }
+    .dark nav img {
+      filter: brightness(0) invert(1);
+    }
+    .dark :is(header, .card, .box, .item, dialog) {
+      color: #f2f6f4;
+      background: #1c2422;
+      border-color: #384641;
+    }
+    .dark :is(.item, .card):hover {
+      background: #25332f;
+    }
+    .dark :is(small, p, footer) {
+      color: #bfcbc6;
+    }
+    .dark :is(.tag, summary, a, .back, input:checked + strong) {
+      color: #83e2bb;
+    }
+    .dark .bar,
+    .dark .node {
+      background: #173c31;
+    }
+    .dark .bar .badge {
+      background: #255344;
+    }
+    .dark .line {
+      background: #75d9af;
+    }
+    .dark :is(.primary, .active, .bar .primary) {
+      background: #8ee3be;
+      color: #10271e;
+    }
+    .dark .warn {
+      color: #ffdc9d;
+      background: #483316;
+    }
+    .dark :is(footer, .box .row button, .card i) {
+      border-color: #40554d;
+    }
   </style>
   <header><nav id="nav"></nav></header>
   <main id="app"></main>
@@ -487,6 +566,19 @@
       '<button aria-label="Troubleshoot" onclick="go(\'fix\')">' +
       icon(5) +
       "Troubleshoot</button>";
+    const toggle = document.createElement("button");
+    toggle.id = "theme";
+    toggle.onclick = () => {
+      theme = document.documentElement.classList.contains("dark")
+        ? "light"
+        : "dark";
+      try {
+        localStorage.setItem("roots-theme", theme);
+      } catch {}
+      applyTheme();
+    };
+    nav.lastElementChild.before(toggle);
+    applyTheme();
     const titles = ["Video & projection", "Livestream", "Sound"],
       sub = [
         "Mac, ProPresenter, projector",
