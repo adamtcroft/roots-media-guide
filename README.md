@@ -10,14 +10,16 @@ This repository is public. Leave out passwords, stream keys, private links and p
 
 ## Edit the guide
 
-Open `index.html` on GitHub and use the pencil button to propose an edit. Search for the sentence you want to change. The following sections hold the instructions.
+Open `guide.js` for checklists or `index.html` for wiring and troubleshooting on GitHub and use the pencil button to propose an edit. Search for the sentence you want to change. The following sections hold the instructions.
 
 | Section | Contents |
 | --- | --- |
-| `setups` | Volunteer checklists |
+| `guide` in `guide.js` | Volunteer checklists grouped by task, with PDF page references and optional photo paths |
 | `routes` | Cable endpoints and photos |
 | `issues` | Symptoms shown in the troubleshooting menu |
 | `flow` | Questions, answers and next steps |
+
+Checklists cover the six sections and packing page in version 4.0 of the 72-page media guide. “Team check” marks extra operational checks. To attach a photo, use the relative path without the .jpg extension.
 
 Keep the order of entries unless you also update their numeric references. In each flow entry, the third and fourth values point to the Yes and No steps. A pair of null values ends the branch.
 

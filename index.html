@@ -374,7 +374,7 @@
         font-size: 18px;
         gap: 6px;
       }
-      nav button:last-child {
+      nav button[aria-label="Troubleshoot"] {
         font-size: 0;
         gap: 0;
       }
@@ -520,6 +520,111 @@
     .dark :is(footer, .box .row button, .card i) {
       border-color: #40554d;
     }
+    .chapter {
+      padding: 0;
+      overflow: hidden;
+    }
+    .chapter > summary {
+      padding: 17px;
+      font-size: 19px;
+    }
+    .chapter > summary small {
+      float: right;
+      margin: 4px 0 0 8px;
+    }
+    .step {
+      padding: 20px;
+      border-top: 1px solid #85958f47;
+    }
+    .step p,
+    .step small {
+      margin: 8px 0 0 36px;
+    }
+    .step img {
+      cursor: zoom-in;
+      max-height: 300px;
+    }
+    .jump {
+      width: 100%;
+      color: inherit;
+      background: transparent;
+      border: 1px solid #82918990;
+      font: inherit;
+      font-weight: 600;
+      appearance: none;
+      padding: 12px 36px 12px 12px;
+      border-radius: 12px;
+    }
+    .picker {
+      display: block;
+      position: relative;
+    }
+    .picker::after {
+      content: "";
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      border-right: 2px solid;
+      border-bottom: 2px solid;
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+    img.photo {
+      cursor: zoom-in;
+    }
+    img.photo:focus-visible {
+      outline: 3px solid #5685bd;
+    }
+    .extra {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .extra button {
+      margin: 0;
+      padding: 10px;
+      line-height: 1.2;
+    }
+    .extra img {
+      width: 60px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 9px;
+    }
+    .extra small {
+      margin-top: 4px;
+    }
+    .grid {
+      margin-bottom: 14px;
+    }
+    dialog img {
+      max-height: 80vh;
+      object-fit: contain;
+    }
+    @media (max-width: 650px) {
+      .extra {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .step {
+        padding: 16px;
+      }
+      .step p,
+      .step small {
+        margin-left: 0;
+      }
+      .chapter > summary {
+        font-size: 17px;
+      }
+      .chapter > summary small {
+        float: none;
+        display: inline;
+        margin-left: 10px;
+      }
+    }
   </style>
   <header><nav id="nav"></nav></header>
   <main id="app"></main>
@@ -529,6 +634,7 @@
   <dialog id="zoom" onclick="this.close()">
     <button>Close photo</button><img alt="Equipment detail" />
   </dialog>
+  <script src="guide.js"></script>
   <script>
     const paths = [
       "M2 10v4m4-9v14M10 2v20m4-15v10m4-13v16m4-10v4",
@@ -543,7 +649,10 @@
         '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' +
         paths[i] +
         '"/></svg>',
-      go = (x) => (location.hash = x),
+      go = (x) => {
+        if (x === location.hash.slice(1)) render();
+        else location.hash = x;
+      },
       btn = (s, x, c = "item") =>
         '<button class="' +
         c +
@@ -554,7 +663,7 @@
         "</button>",
       photo = (n, label = "Equipment photo") =>
         n
-          ? '<img class="photo" alt="' +
+          ? '<img loading="lazy" class="photo" tabindex="0" role="button" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" alt="' +
             label +
             '" src="' +
             n +
@@ -577,104 +686,48 @@
       } catch {}
       applyTheme();
     };
-    nav.lastElementChild.before(toggle);
+    nav.append(toggle);
     applyTheme();
-    const titles = ["Video & projection", "Livestream", "Sound"],
-      sub = [
-        "Mac, ProPresenter, projector",
-        "ATEM, cameras, YouTube",
-        "Mixer, microphones, speakers",
-      ];
-    const setups = [
-      [
-        [
-          "Restart the Mac",
-          "Connect power to the Furman. Restart before connecting displays. Leave ProPresenter closed. Only restart before service.",
-        ],
-        [
-          "Connect the projector first",
-          "Plug the projector into the HDMI port on the right side of the Mac. Check that the projector sees the Mac.",
-        ],
-        [
-          "Connect the blue HDMI cable",
-          "Use the white adapter on the left by the charger. Trace the other end to ATEM input 2.",
-          21,
-        ],
-        [
-          "Check both ProPresenter outputs",
-          "Open ProPresenter. In Screens, open Configure Screens. Check the room output against BenQ PJ and the livestream output against BMD HDMI.",
-        ],
-        [
-          "Test a slide",
-          "Confirm the slide on the projector and in input 2 on the ATEM monitor. Ask the stream operator to verify both before service.",
-        ],
-      ],
-      [
-        [
-          "Connect the ATEM and monitor",
-          "Use the same Furman as the Mac. Connect HDMI OUT to the external monitor.",
-          23,
-        ],
-        [
-          "Check the three video sources",
-          "Look at each preview. Input 1 is the house camera, 2 is ProPresenter and 3 is the pastor camera.",
-        ],
-        [
-          "Trace the network cable",
-          "Confirm the team is using 5G today. If so, trace ATEM Ethernet to the powered modem’s rightmost Ethernet port. Keep the antennas up. The mixer router is separate.",
-          22,
-        ],
-        [
-          "Check audio",
-          "Confirm the board’s Aux Out 5/6 feeds ATEM Mic 1. Have someone speak and watch the audio meters.",
-          "i5",
-        ],
-        [
-          "Prepare the backup",
-          "Connect the hard drive to ATEM USB OUT. Look for a green DISK light before recording.",
-          24,
-        ],
-        [
-          "Check the broadcast with the lead",
-          "Have the authorized operator confirm the intended YouTube event and whether it starts automatically. ON AIR may make video public. Wait for the cue.",
-        ],
-        [
-          "Start and verify",
-          "At the cue, press ON AIR and REC. Check recording and ask the operator to confirm the broadcast is live. Verify picture and sound on the viewer link with headphones.",
-        ],
-      ],
-      [
-        [
-          "Connect the mixer",
-          "Power the board from the Furman. Connect a yellow router port to REMOTE CONTROL on the board.",
-        ],
-        [
-          "Check Mac playback",
-          "Trace the headphone cable to Aux In 5/6 on the mixer. Play a test clip at low level before service.",
-          "i0",
-        ],
-        [
-          "Check the feed to the ATEM",
-          "Connect Aux Out 5/6 to ATEM Mic 1. Ask the stream operator to confirm meter movement.",
-          "i5",
-        ],
-        [
-          "Test microphones one at a time",
-          "Keep unused mics muted. Start low, speak close to the mic and raise the channel gradually. Keep mics behind the main speakers and pointed away from speakers.",
-        ],
-        [
-          "Listen to the stream mix",
-          "Check Matrix 1 and 2 with headphones. Confirm speech and music on the viewer feed with the stream operator.",
-          "i17",
-        ],
-      ],
+    const titles = guide.slice(0, 3).map((section) => section.title);
+    const sub = [
+      "Projector, Mac, ProPresenter",
+      "ATEM, recording, YouTube",
+      "Stage box, speakers, mixer",
     ];
+    const extras = [
+      [5, 14, "Equipment, stage, power"],
+      [3, 53, "Room and pastor cameras"],
+      [4, 70, "Cans, strips, triangles"],
+      [6, 72, "Recording and media box"],
+    ];
+    function extraCards() {
+      return (
+        '<div class="extra">' +
+        extras
+          .map(([i, p, d]) =>
+            btn(
+              '<img alt="" src="photos/' +
+                p +
+                '.jpg"><span>' +
+                guide[i].title +
+                "<small>" +
+                d +
+                "</small></span>",
+              "s" + i,
+            ),
+          )
+          .join("") +
+        "</div>"
+      );
+    }
     const routes = [
       [
         "Projector",
         "Mac · right HDMI",
         "Projector · HDMI",
-        "Connect this cable first, before opening ProPresenter. Use BenQ PJ for the room.",
+        "Connect this cable first, before opening ProPresenter. Use the rear HDMI port, bypass the side adapter and choose BenQ PJ for the room.",
+        0,
+        "photos/51",
       ],
       [
         "Slides to ATEM",
@@ -739,6 +792,56 @@
         "i2",
       ],
     ];
+    routes.push(
+      [
+        "Stage box",
+        "Snake · AES50 A",
+        "Mixer · AES50 A",
+        "Run the long data cable behind the curtain along the far wall. Check both A labels. The router uses REMOTE CONTROL.",
+        "photos/8",
+        "photos/18",
+      ],
+      [
+        "Left speaker",
+        "Snake · 15 MAIN L",
+        "Left speaker · IN 1",
+        "Use a long red XLR. Gain near 35%, Limit near 75%.",
+        "photos/13",
+        "photos/11",
+      ],
+      [
+        "Right speaker",
+        "Snake · 16 MAIN R",
+        "Right speaker · IN 1",
+        "Use a long red XLR. Gain near 35%, Limit near 75%.",
+        "photos/13",
+        "photos/11",
+      ],
+      [
+        "Sub feed",
+        "Snake · 14 SUBS",
+        "First sub · IN 1",
+        "Run the XLR behind the curtain. Set volume just above halfway.",
+        "photos/13",
+        "photos/12",
+      ],
+      [
+        "Sub link",
+        "First sub · THRU 1",
+        "Second sub · IN 1",
+        "Use the extra-long XLR behind the curtains.",
+        "photos/12",
+        "photos/12",
+      ],
+      [
+        "Mixer control",
+        "Router · yellow port",
+        "Mixer · REMOTE CONTROL",
+        "The router serves the mixer. Keep the stream cable separate.",
+        "photos/19",
+        "photos/18",
+      ],
+    );
     const issues = [
       "YouTube won’t go live",
       "ATEM cache is filling or the stream freezes",
@@ -844,7 +947,7 @@
       ],
       14: [
         "Check the projector input",
-        "Verify projector power and HDMI source. Trace the cable to the Mac’s right HDMI port. Before service, connect this first, then the left adapter, then open ProPresenter.",
+        "Check the rear HDMI port, bypass the side adapter and verify the long cable runs from source at the Mac to display at the projector. Check power and HDMI source. Trace the cable to the Mac’s right HDMI port. Before service, connect this first, then the left adapter, then open ProPresenter.",
         null,
         null,
         0,
@@ -896,7 +999,7 @@
       ],
       23: [
         "Check the main mix",
-        "Ask the operator to check main meters, mute status and speaker power. If meters move but speakers are silent, have the lead trace the outputs.",
+        "Check stage box power and trace AES50 A to AES50 A. Check main meters, mute status and speaker power. Trace outputs 15 and 16 to the speakers and 14 to the subs. Avoid disconnecting live equipment.",
       ],
       24: [
         "Verify the viewer link",
@@ -911,50 +1014,63 @@
         "Watch for a stable cache and check the viewer link with headphones. Keep recording through the service.",
       ],
     };
+    flow[23].push(null, null, "photos/13", 9);
+    flow[14][4] = "photos/51";
     const links = (ids) =>
       ids.map((i) => btn(icon(5) + issues[i], "q" + i)).join("");
-    let done = new Set();
+    const done = new Set();
+    function updateProgress() {
+      let count = 0,
+        total = 0;
+      for (const group of app.querySelectorAll(".chapter")) {
+        const inputs = group.querySelectorAll("input"),
+          n = group.querySelectorAll("input:checked").length;
+        group.querySelector("small").textContent = n + " / " + inputs.length;
+        count += n;
+        total += inputs.length;
+      }
+      document.getElementById("progress").textContent =
+        count + " of " + total + " steps checked";
+    }
+    function mark(input) {
+      if (input.checked) done.add(input.id);
+      else done.delete(input.id);
+      updateProgress();
+    }
+    function checklist(i, part) {
+      const { title, groups } = guide[i];
+      const jump = groups
+        .map((g, j) => `<option value="s${i}-${j}">${g.name}</option>`)
+        .join("");
+      const sections = groups
+        .map(({ name, steps }, j) => {
+          const rows = steps
+            .map(({ title, text, page, photo: pic }, z) => {
+              const id = "check-" + i + "-" + j + "-" + z;
+              return `<div class="step"><label class="check"><input type="checkbox" id="${id}" ${done.has(id) ? "checked" : ""} onchange="mark(this)"><strong>${title}</strong></label><p>${text}</p>${photo(pic, title)}<small>${page === "Team check" ? page : "Guide p. " + page}</small></div>`;
+            })
+            .join("");
+          return `<details class="chapter box" id="part${j}" ${part === j ? "open" : ""}><summary>${name}<small></small></summary>${rows}</details>`;
+        })
+        .join("");
+      return (
+        `<h1>${title}</h1><p id="progress"></p>${groups.length > 1 ? `<label class="picker"><select aria-label="Jump to section" class="jump" onchange="go(this.value)"><option disabled selected>Jump to section</option>${jump}</select></label>` : ""}` +
+        (i === 1 ? btn("Set up cameras", "s3") : "") +
+        (i < 4 ? btn(icon(4) + "View wiring", "map" + [0, 2, 9, 3][i]) : "") +
+        sections +
+        `<button onclick="for(const el of app.querySelectorAll('input:checked')){el.checked=false;mark(el)}">Reset this checklist</button>` +
+        btn(icon(5) + "Troubleshoot", "fix")
+      );
+    }
     function render() {
       let h = location.hash.slice(1),
         k = h[0],
         i = Number(h.slice(1)) || 0,
         s = "",
         back = btn(icon(6) + "Home", "", "back");
-      if (k === "s" && h !== "share" && setups[i]) {
-        let a = setups[i],
-          count = a.filter((_, j) => done.has(i + "-" + j)).length;
-        s =
-          back +
-          "<h1>" +
-          titles[i] +
-          "</h1><p>Setup checklist · " +
-          count +
-          " of " +
-          a.length +
-          " complete</p>" +
-          btn(icon(5) + "Troubleshoot", "fix") +
-          btn(icon(4) + "View wiring", "map" + [0, 2, 8][i]) +
-          a
-            .map(([t, d, n], j) => {
-              let id = i + "-" + j;
-              return (
-                '<div class="box"><label class="check"><input type=checkbox ' +
-                (done.has(id) ? "checked" : "") +
-                " onchange=\"done[this.checked?'add':'delete']('" +
-                id +
-                "');render()\"><strong>" +
-                t +
-                '</strong></label><p style="margin:12px 0 0 36px">' +
-                d +
-                "</p>" +
-                photo(n, t) +
-                "</div>"
-              );
-            })
-            .join("") +
-          "<button onclick=\"for(let x of done)if(x.startsWith('" +
-          i +
-          "-'))done.delete(x);render()\">Reset this checklist</button>";
+      const match = h.match(/^s([0-6])(?:-([0-9]))?$/);
+      if (match) {
+        s = back + checklist(+match[1], Number(match[2] || 0));
       } else if (h.startsWith("map")) {
         i = Number(h.slice(3)) || 0;
         let [t, a, b, d, n, m] = routes[i] || routes[0];
@@ -1040,17 +1156,44 @@
           "</div><div><b>Something isn’t working?</b><small>Find the problem one check at a time.</small></div>" +
           btn("Troubleshoot", "fix", "primary") +
           "</div>" +
+          extraCards() +
           btn(
             icon(4) +
               "<div>Wiring diagram<small>Check where each cable goes</small></div>",
             "map",
           );
       app.className = h ? "narrow" : "";
+      if (k === "q" && flow[i]) {
+        const target = {
+          0: "s1-1",
+          1: "s1-2",
+          2: "s0",
+          3: "s0-2",
+          4: "s3",
+          5: "s2-4",
+          6: "s2-2",
+          7: "s2",
+          11: "s1-2",
+          12: "s1",
+          13: "s0-2",
+          14: "s0",
+          16: "s0-1",
+          17: "s3",
+          19: "s2-4",
+          23: "s2",
+          25: "s1-2",
+        }[i];
+        if (target)
+          s += btn("Open " + guide[+target[1]].title + " checklist", target);
+      }
       app.innerHTML = s;
+      if (match) updateProgress();
+      scrollTo(0, 0);
+      if (match?.[2])
+        document.getElementById("part" + match[2])?.scrollIntoView();
     }
     onhashchange = () => {
       render();
-      scrollTo(0, 0);
     };
     render();
   </script>
